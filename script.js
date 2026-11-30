@@ -76,7 +76,11 @@ function toast(t) {
 /* ===== mobile menu ===== */
 const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
 menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-controls', 'menu');
-const setMenu = o => { menu.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o) };
+const scrim = document.getElementById('scrim'), menuIc = menuBtn.querySelector('use');
+const setMenu = o => {
+  menu.classList.toggle('open', o); scrim.classList.toggle('show', o); document.body.classList.toggle('menu-open', o);
+  menuBtn.setAttribute('aria-expanded', o); menuIc.setAttribute('href', o ? '#i-close' : '#i-menu');
+};
 menuBtn.onclick = e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')) };
 menu.onclick = e => { if (e.target.closest('a')) setMenu(false) };
 document.addEventListener('click', e => { if (!e.target.closest('.appbar')) setMenu(false) });
