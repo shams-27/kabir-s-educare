@@ -1,0 +1,122 @@
+<h2>Give each section's cards their own design?</h2>
+<p class="subtitle">Today ০১–০৭ cards are the same flat panel in five shades — only the fee hang-tag, batch cards and quote stand out. Three directions with real কেন আমরা content below. Click to pick.</p>
+
+<style>
+  .mc { background: #171f1d; color: #efeadd; border-radius: 10px; padding: 18px 18px 16px; width: 250px; flex: none }
+  .mc.ink { background: #1f2b28 }
+  .mc h3 { display: flex; align-items: center; gap: 9px; font-size: 1.02rem; font-weight: 700; line-height: 1.45; margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px dashed rgba(239, 234, 221, .35) }
+  .mc h3::before { content: ""; width: 9px; height: 9px; flex: none; background: #f2c94c; border-radius: 2px; rotate: 45deg }
+  .mc ul { list-style: none; padding: 0; margin: 0; display: grid }
+  .mc li { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(239, 234, 221, .1); font-size: .9rem; font-weight: 500; line-height: 1.5 }
+  .mc li:first-child { border-top: 0 }
+  .mc li::before { content: ""; width: 6px; height: 6px; margin-top: .62em; background: #f2c94c; border-radius: 50%; flex: none }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px }
+  .cap { font-size: 13px; color: #a7b1ab; margin-top: 9px }
+  .cap b { color: #f2c94c; font-weight: 700 }
+
+  /* reference: today */
+  .ref .mc h3::before, .ref .mc li::before { background: #f2c94c }
+  .ref .mc.ink h3::before, .ref .mc.ink li::before { background: #f2c94c }
+
+  /* A — section accent kit: same cards, blue section accent + edge bar */
+  .v-a { border-left: 3px solid #7fb4e8 }
+  .v-a h3::before, .v-a li::before { background: #7fb4e8 !important }
+  .v-a .eb { display: block; font: 700 .72rem/1.6 system-ui; letter-spacing: .14em; text-transform: uppercase; color: #7fb4e8; margin-bottom: 6px }
+
+  /* B — signature card (chalkboard) + quiet accent sibling */
+  .mc.v-chalk { background: #15271f; border-top: 3px solid #86d1a4 }
+  .v-chalk h3::before, .v-chalk li::before { background: #86d1a4 !important }
+  .v-chalk h3 { border-bottom-color: rgba(239, 234, 221, .45) }
+  .v-quiet { border-left: 3px solid #7fb4e8 }
+
+  /* C — structural: folder tabs on every card */
+  .v-tab { padding-top: 0; background: #1f2b28 }
+  .v-tab h3 { background: #171f1d; border: 1px solid rgba(239, 234, 221, .25); border-bottom: 0; border-radius: 8px 8px 0 0; margin: 0 -18px 12px; padding: 9px 16px 9px; position: relative; top: -1px }
+  .v-tab h3::before { background: #7fb4e8 !important }
+  .v-tab li::before { background: #7fb4e8 !important }
+</style>
+
+<p class="subtitle" style="margin-bottom:4px"><strong>Now</strong> — what every section looks like today:</p>
+<div class="row ref">
+  <div class="mc ink">
+    <h3>শিক্ষক ও পাঠদান</h3>
+    <ul><li>দক্ষ এবং অভিজ্ঞ শিক্ষক</li><li>আধুনিক পদ্ধতিতে গ্রামার ক্লাস</li><li>ফ্রি-হ্যান্ড রাইটিং প্রশিক্ষণ</li></ul>
+  </div>
+  <div class="mc">
+    <h3>সুবিধা ও পরিবেশ</h3>
+    <ul><li>শিখনবান্ধব পরিবেশ</li><li>Smartboard ও Audio–Visual পদ্ধতিতে পাঠদান</li><li>অধিক প্র্যাকটিস সুবিধা</li></ul>
+  </div>
+</div>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Section accent kit</h3>
+      <p>Every section claims one palette color that drives its eyebrow, big number, h3 diamond, bullets and chips — plus a 3px edge bar on its cards. <b>CSS-only, ~20 lines.</b> Subtle: sections read differently, but card shapes stay identical.</p>
+      <div class="row">
+        <div class="mc ink v-a">
+          <span class="eb">Why Choose Us</span>
+          <h3>শিক্ষক ও পাঠদান</h3>
+          <ul><li>দক্ষ এবং অভিজ্ঞ শিক্ষক</li><li>আধুনিক পদ্ধতিতে গ্রামার ক্লাস</li><li>ফ্রি-হ্যান্ড রাইটিং প্রশিক্ষণ</li></ul>
+        </div>
+        <div class="mc v-a">
+          <span class="eb">Why Choose Us</span>
+          <h3>সুবিধা ও পরিবেশ</h3>
+          <ul><li>শিখনবান্ধব পরিবেশ</li><li>Smartboard ও Audio–Visual পদ্ধতিতে পাঠদান</li><li>অধিক প্র্যাকটিস সুবিধা</li></ul>
+        </div>
+      </div>
+      <div class="cap">same shapes · <b>blue</b> section accent (০২'s color) · edge bar</div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>One signature card per section</h3>
+      <p>What made the fee hang-tag work: <b>one loud card, quiet siblings.</b> A gets the accent kit too, plus a signature treatment on each section's standout card — all CSS-only (pseudo-elements, backgrounds, borders):</p>
+      <ul style="margin:8px 0 0; padding-left:1.2em; color:#a7b1ab; font-size:.95rem; line-height:1.7">
+        <li><b style="color:#86d1a4">০১ কেন আমরা</b> → chalkboard card (olive board + chalk-green top stroke)</li>
+        <li><b style="color:#7fb4e8">০২ Smartboard</b> → screen frame on the wide card (inset bezel + power dot)</li>
+        <li><b style="color:#f2c94c">০৩ ফি</b> → hang-tag (done) · fee-list gets accent only</li>
+        <li><b style="color:#ef8c6c">০৫ পদ্ধতি</b> → exam stamp (rotated coral outline, "নিয়মিত মূল্যায়ন")</li>
+        <li><b style="color:#f2c94c">০৬ ভর্তি</b> → perforated voucher offer (dashed edge, tag family)</li>
+        <li><b style="color:#7fb4e8">০৭ যোগাযোগ</b> → visiting card (inset double frame)</li>
+      </ul>
+      <div class="row">
+        <div class="mc ink v-chalk">
+          <h3>শিক্ষক ও পাঠদান</h3>
+          <ul><li>দক্ষ এবং অভিজ্ঞ শিক্ষক</li><li>আধুনিক পদ্ধতিতে গ্রামার ক্লাস</li><li>ফ্রি-হ্যান্ড রাইটিং প্রশিক্ষণ</li></ul>
+        </div>
+        <div class="mc v-quiet">
+          <h3>সুবিধা ও পরিবেশ</h3>
+          <ul><li>শিখনবান্ধব পরিবেশ</li><li>Smartboard ও Audio–Visual পদ্ধতিতে পাঠদান</li><li>অধিক প্র্যাকটিস সুবিধা</li></ul>
+        </div>
+      </div>
+      <div class="cap"><b>signature chalkboard</b> + quiet accent sibling · stats, batch, quote untouched</div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Full section language</h3>
+      <p>Strongest reading of "own designs": <b>every</b> card in a section shares a structural motif — ০১ folder tabs, ০২ screen frames, ০৫ ruled notebook, ০৬ carbon-copy fields, ০৭ inset frames. Heaviest change and the noise risk: 7 motifs competing on one page.</p>
+      <div class="row">
+        <div class="mc v-tab">
+          <h3>শিক্ষক ও পাঠদান</h3>
+          <ul><li>দক্ষ এবং অভিজ্ঞ শিক্ষক</li><li>আধুনিক পদ্ধতিতে গ্রামার ক্লাস</li><li>ফ্রি-হ্যান্ড রাইটিং প্রশিক্ষণ</li></ul>
+        </div>
+        <div class="mc v-tab">
+          <h3>সুবিধা ও পরিবেশ</h3>
+          <ul><li>শিখনবান্ধব পরিবেশ</li><li>Smartboard ও Audio–Visual পদ্ধতিতে পাঠদান</li><li>অধিক প্র্যাকটিস সুবিধা</li></ul>
+        </div>
+      </div>
+      <div class="cap">folder-tab motif on <b>all</b> ০১ cards · repeats across every section</div>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:1rem">My pick: <strong>B</strong> — it's the rule that already proved itself on the fee card: one signature moment per section, quiet siblings, no motif soup. A is safe but won't feel like "own designs"; C multiplies loud cards until nothing is loud. Stats, batch cards and the quote already have their own identities — untouched in all three.</p>
