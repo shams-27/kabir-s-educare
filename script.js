@@ -4,7 +4,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
 sel.innerHTML = courses.map(n => `<option>${n}</option>`).join('');
 
 /* ===== batch schedule: [time, শনি–সোম–বুধ class, রবি–মঙ্গল–বৃহস্পতি class] ===== */
-const DA = 'শনি–সোম–বুধ', DB = 'রবি–মঙ্গল–বৃহ';
+const DA = 'শনি–সোম–বুধ', DB = 'রবি–মঙ্গল–বৃহস্পতি';
 const B = {
   morning: [
     ['সকাল ৭:০০ টা', 'অষ্টম শ্রেণি', 'ষষ্ঠ শ্রেণি'],
@@ -24,7 +24,6 @@ const B = {
 };
 const ALL = [...B.morning, ...B.evening];
 
-/* one block per class, colours rotate paper / ink / red; the last 2 are wide */
 function showB() {
   const NUM = { 'চতুর্থ': '৪', 'পঞ্চম': '৫', 'ষষ্ঠ': '৬', 'সপ্তম': '৭', 'অষ্টম': '৮', 'নবম': '৯', 'দশম': '১০', 'একাদশ': '১১' };
   const big = c => NUM[c.split(' ')[0]] || (c.startsWith('ফ্রি') ? 'Writing' : c.startsWith('ক্যাডেট') ? 'Cadet' : '');
@@ -48,7 +47,7 @@ function fillBatches() {
   const c = sel.value, out = [];
   ALL.forEach(([t, a, b]) => {
     if (a === c) out.push(`${t} (${DA})`);
-    if (b === c) out.push(`${t} (রবি–মঙ্গল–বৃহস্পতি)`);
+    if (b === c) out.push(`${t} (${DB})`);
   });
   batchSel.innerHTML = out.map(x => `<option>${x}</option>`).join('');
 }
@@ -60,11 +59,11 @@ document.getElementById('form').onsubmit = e => {
   e.preventDefault(); const f = new FormData(e.target);
   const m = `আসসালামু আলাইকুম, আমি ভর্তি হতে চাই।%0Aনাম: ${encodeURIComponent(f.get('name'))}%0Aমোবাইল: ${encodeURIComponent(f.get('phone'))}%0Aকোর্স: ${encodeURIComponent(f.get('course'))}%0Aব্যাচ: ${encodeURIComponent(f.get('batch'))}`;
   const url = 'https://wa.me/8801718784105?text=' + m;
-  const w = window.open(url, '_blank');
+  window.open(url, '_blank', 'noopener'); // noopener: the opened page must not hold a reference to this tab
   // some in-app browsers block window.open, so always offer a manual link
   const fb = document.getElementById('waFb'), link = document.getElementById('waLink');
   if (fb && link) { link.href = url; fb.hidden = false }
-  toast(w ? 'WhatsApp খুলছে…' : 'WhatsApp খোলেনি? নিচের লিংকে ক্লিক করুন');
+  toast('WhatsApp খুলছে… না খুললে নিচের লিংকে ক্লিক করুন');
 };
 let toastTimer;
 function toast(t) {
@@ -91,11 +90,11 @@ document.getElementById('yr').textContent = new Date().getFullYear().toLocaleStr
 /* ===== stat counters (skip the count-up for reduced motion) ===== */
 const io = new IntersectionObserver(es => es.forEach(x => {
   if (!x.isIntersecting) return;
-  const el = x.target, n = +el.dataset.n, s = el.dataset.s || '';
+  const el = x.target, n = +el.dataset.n;
   io.unobserve(el);
-  if (reduceMotion) { el.textContent = n.toLocaleString('bn-BD') + s; return }
+  if (reduceMotion) { el.textContent = n.toLocaleString('bn-BD'); return }
   let i = 0;
-  const t = setInterval(() => { i++; el.textContent = (i * n / 30 | 0).toLocaleString('bn-BD') + s; if (i >= 30) clearInterval(t) }, 30);
+  const t = setInterval(() => { i++; el.textContent = (i * n / 30 | 0).toLocaleString('bn-BD'); if (i >= 30) clearInterval(t) }, 30);
 }));
 document.querySelectorAll('[data-n]').forEach(e => io.observe(e));
 
