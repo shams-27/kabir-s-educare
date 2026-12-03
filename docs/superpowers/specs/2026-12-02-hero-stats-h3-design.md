@@ -33,6 +33,10 @@ Desktop 1200×800: hero bottom y785; `.stats` rect inside `.hero-side` between a
 
 Actual geometry at 1200×800: art 288 → **141px** (not the estimated 164 — the art's `flex: 1 1 0` plus the glance's fixed 368px leaves 656−368−119(stats)−28(margins) = 141), stats y284–402, hero bottom still **y785**, `.h-no` text fits (scrollHeight == clientHeight, no clipping), `.h-circle` is an ellipse by design (aspect-ratio 1.55) so no squash. Chips hidden at all widths (markup kept). Mobile 390×844: art → stats (1 col, y194–518) → glance, no overflow.
 
+## Superseded (2026-12-03)
+
+The user reviewed the H3 result in the browser and said *"this is looking bad"*, then **"remove the section completely"** — the stats block (and all its CSS) has been deleted from the page entirely. This design is no longer in effect; recorded for history.
+
 ## Open items
 
 None.
