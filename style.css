@@ -88,7 +88,7 @@ h1 em { font-style: normal; color: var(--yellow); background: linear-gradient(va
 
 .hero-side { display: flex; flex-direction: column; background: var(--panel); border-radius: 16px; overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, .3) }
 .hero-art { position: relative; flex: 0 0 auto; aspect-ratio: 1.6; overflow: hidden; background: #0a0e0d; container-type: size }
-.hero-art .h-circle { display: block; position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 84%; aspect-ratio: 1.55; border: 3px solid var(--yellow); border-radius: 50%; rotate: -4deg }
+.hero-art .h-circle { display: block; position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: min(84%, calc(94cqw / 1.55)); aspect-ratio: 1.55; border: 3px solid var(--yellow); border-radius: 50%; rotate: -4deg } /* 94cqw keeps the rotated oval inside the box on tall desktops; 94 not 100 leaves room for the -4deg rotation */
 .h-no { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 10%; font: 800 clamp(1.6rem, 15cqh, 3.2rem)/1.25 var(--f-body); color: var(--chalk); rotate: -4deg }
 
 .glance { padding: 20px 22px 22px }
@@ -108,7 +108,7 @@ h1 em { font-style: normal; color: var(--yellow); background: linear-gradient(va
 /* ===== ticker ===== */
 .tk-wrap { overflow: hidden } /* glued under the nav inside .appbar */
 .ticker { background: var(--yellow); color: var(--ink); overflow: hidden; padding: 4px 0 }
-.tk-track { display: flex; align-items: center; width: max-content; animation: marquee 22.5s linear infinite }
+.tk-track { display: flex; align-items: center; width: max-content; animation: marquee 37s linear infinite } /* duration = half-width ÷ ~50px/s; retune if ribbon copy changes length */
 .tk-track > * { margin-right: 32px; white-space: nowrap }
 .tk-track span { font: 800 1.15rem/1.5 var(--f-body) }
 .tk-track i { width: 8px; height: 8px; background: var(--ink); transform: rotate(45deg); display: block }
