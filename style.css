@@ -302,6 +302,7 @@ footer { margin-top: 76px; padding: 36px 16px calc(100px + env(safe-area-inset-b
   .vtxt { display: none }
   .hero-copy { padding: 30px 22px }
   .grid > .blk, .grid > .quote, .grid > .adm-offer { grid-column: span 12 }
+  .adm-offer { padding-top: 24px } /* bare text needs its own room when stacked — cards get gap + internal padding, this has none */
   .lg2 { display: none }
 }
 @media (min-width: 601px) and (max-width: 960px) {
