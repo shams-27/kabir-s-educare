@@ -33,6 +33,7 @@ body {
 html, body { overflow-x: clip }
 body { overflow-wrap: break-word }
 a { color: inherit }
+a[href^="tel"] { text-decoration: none }
 p, li { text-wrap: pretty }
 h1, h2, h3, .quote, .adm-big { text-wrap: balance }
 .wrap { width: min(1200px, 100% - 32px); margin-inline: auto }
@@ -52,6 +53,7 @@ nav ul { list-style: none; padding: 0; display: flex; gap: 2px }
 nav li a { display: block; padding: 8px 14px; border-bottom: 2px solid transparent; text-decoration: none; font-weight: 600; font-size: 1rem; color: var(--dim); transition: color .15s, border-color .15s }
 nav li a:hover { color: var(--chalk); border-color: var(--yellow) }
 .icon-btn { display: none; width: 46px; height: 46px; border: 1px solid var(--line-2); border-radius: 8px; background: transparent; color: var(--chalk); cursor: pointer; place-items: center }
+.mcta { display: none }
 
 /* ===== menu scrim (mobile only) ===== */
 .scrim { display: none; position: fixed; inset: 0; z-index: 15; background: rgba(4, 7, 6, .62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s }
@@ -145,10 +147,20 @@ section:nth-of-type(even) .no { -webkit-text-stroke-color: var(--blue) }
 .lst { list-style: none; padding: 0; display: grid }
 .lst li { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 500 }
 .lst li:first-child { border-top: 0 }
-.lst li::before { content: ""; width: 7px; height: 7px; margin-top: .85em; background: var(--yellow); border-radius: 50%; flex: none }
+.lst li::before { content: ""; width: 7px; height: 7px; margin-top: calc(.9em - 3.5px); background: var(--yellow); border-radius: 50%; flex: none }
 .blk.tint .lst li::before { background: var(--blue) }
 .blk.olive .lst li::before { background: var(--green) }
 .blk.red .lst li::before { background: var(--ink) }
+
+/* ===== section languages ===== */
+#why .blk { padding-top: 0 }
+#why .blk h3 { margin: 0 -26px 14px; padding: 10px 26px; background: var(--board); border: 1px solid var(--line-2); border-bottom: 0; border-radius: var(--r) var(--r) 0 0 }
+#why .blk h3::before, #why .blk .lst li::before { background: var(--blue) }
+#smart .blk::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line-2); border-radius: 4px; pointer-events: none }
+#contact .blk::before { content: ""; position: absolute; inset: 8px; border: 1px dashed var(--line-2); border-radius: 6px; pointer-events: none }
+#method .blk { background-image: repeating-linear-gradient(transparent 0 31px, rgba(239, 234, 221, .055) 31px 32px) }
+#method .blk .lst li { border-top: 0 }
+.adm-offer .eyebrow, .adm-offer p { border-bottom: 1px dashed var(--line-2); padding-bottom: 14px }
 
 
 /* ===== fees ===== */
@@ -158,8 +170,8 @@ section:nth-of-type(even) .no { -webkit-text-stroke-color: var(--blue) }
 .fee-list small { display: block; color: var(--dim); font-size: .95rem; font-weight: 500; line-height: 1.5 }
 .fee-list b { flex: none; min-width: 6.2ch; text-align: right; color: var(--yellow); font: 800 1.45rem/1.5 var(--f-body); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap }
 .fee-stub { container-type: inline-size; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 280px; overflow: hidden; clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 46px, 100% 100%, 0 100%) }
-.fee-stub::after { content: ""; position: absolute; left: 20px; top: 22px; width: 22px; height: 22px; border-radius: 50%; background: var(--board); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5) }
-.fee-stub .fs-label { font-weight: 800; font-size: clamp(1rem, 4cqi, 1.2rem); letter-spacing: .1em; margin-left: 30px }
+.fee-stub .fs-label { position: relative; font-weight: 800; font-size: clamp(1rem, 4cqi, 1.2rem); letter-spacing: .1em; margin-left: 30px }
+.fee-stub .fs-label::before { content: ""; position: absolute; left: -36px; top: 50%; translate: 0 -50%; width: 22px; height: 22px; border-radius: 50%; background: var(--board); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5) }
 .fee-stub .fs-amt { font: 800 clamp(3.4rem, 34cqi, 7rem)/1.1 var(--f-body); color: var(--yellow); white-space: nowrap; font-variant-numeric: tabular-nums }
 .fee-stub .fs-amt small { font-size: .4em }
 .fee-stub .fs-note { font-size: clamp(1rem, 5cqi, 1.3rem); line-height: 1.6; font-weight: 600; color: var(--dim); border-top: 2px dashed rgba(239, 234, 221, .3); padding-top: 8px }
@@ -200,7 +212,7 @@ section:nth-of-type(even) .no { -webkit-text-stroke-color: var(--blue) }
 form { display: grid; gap: 18px }
 .tf { display: grid; gap: 6px }
 .tf span { font-weight: 700; font-size: 1rem; color: var(--dim) }
-.tf input, .tf select { width: 100%; height: 54px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--board); color: var(--chalk); font: 500 1.05rem var(--f-body); transition: border-color .15s }
+.tf input, .tf select { width: 100%; height: 54px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background-color: transparent; color: var(--chalk); font: 500 1.05rem var(--f-body); transition: border-color .15s }
 .tf select { appearance: none; padding-right: 44px; background-image: linear-gradient(135deg, transparent 50%, var(--chalk) 50%), linear-gradient(225deg, transparent 50%, var(--chalk) 50%); background-size: 8px 8px; background-position: calc(100% - 24px) 50%, calc(100% - 16px) 50%; background-repeat: no-repeat }
 .tf select option { background: var(--panel); color: var(--chalk) }
 .tf input:focus, .tf select:focus { outline: 0; border-color: var(--yellow) }
@@ -215,7 +227,7 @@ form .btn { justify-self: start }
 /* ===== contact ===== */
 .contact { display: flex; flex-direction: column; align-items: flex-start; gap: 14px }
 .contact p { display: flex; align-items: flex-start; gap: 12px }
-.contact p .ic { margin-top: .45em }
+.contact p .ic { margin-top: .3em }
 .contact .ic { color: var(--yellow) }
 .contact .plain { font-weight: 600; color: var(--dim) }
 .mb { margin-bottom: 20px }
@@ -256,18 +268,28 @@ footer { margin-top: 76px; padding: 36px 16px calc(100px + env(safe-area-inset-b
 @media (max-width: 960px) {
   .icon-btn { display: grid }
   nav ul {
-    position: absolute; left: 16px; right: 16px; top: calc(100% + 10px); flex-direction: column; gap: 0; padding: 6px 10px; display: flex;
-    background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: 0 24px 56px rgba(0, 0, 0, .55);
-    visibility: hidden; opacity: 0; transform: translateY(-12px) scale(.97); transform-origin: top right; pointer-events: none;
+    position: fixed; inset: 0; flex-direction: column; gap: 0;
+    padding: calc(68px + env(safe-area-inset-top, 0px)) 0 env(safe-area-inset-bottom, 0px);
+    background: var(--board); overflow-y: auto; counter-reset: mn; z-index: 1; /* beats the marquee's animated-transform stacking context */
+    visibility: hidden; opacity: 0; transform: translateY(-12px); transform-origin: top right; pointer-events: none;
     transition: opacity .2s ease, transform .28s var(--ease), visibility 0s linear .28s;
   }
   nav ul.open { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s }
-  nav li { opacity: 0; translate: 0 -8px; transition: opacity .2s ease, translate .28s var(--ease) }
+  .logo, .icon-btn { position: relative; z-index: 2 }
+  nav li { counter-increment: mn; opacity: 0; translate: 0 -8px; transition: opacity .2s ease, translate .28s var(--ease) }
+  nav li a::before {
+    content: "০" counter(mn, bengali); color: var(--yellow); font-weight: 800; /* shortcut: hardcoded zero-pad, valid while the menu has <10 rows */
+    font-size: .8rem; min-width: 1.8em; letter-spacing: .06em;
+  }
   nav ul.open li { opacity: 1; translate: none; transition-delay: calc(var(--i, 0) * 45ms + 70ms) }
   nav li:nth-child(1) { --i: 0 } nav li:nth-child(2) { --i: 1 } nav li:nth-child(3) { --i: 2 } nav li:nth-child(4) { --i: 3 } nav li:nth-child(5) { --i: 4 } nav li:nth-child(6) { --i: 5 }
   nav li + li { border-top: 1px solid var(--line-2) }
-  nav li a { padding: 14px 16px; border: 0; border-left: 3px solid transparent; border-radius: 8px; color: var(--chalk); font-size: 1.05rem }
+  nav li a { display: flex; align-items: center; gap: 14px; padding: 15px 22px; border: 0; border-left: 3px solid transparent; border-radius: 8px; color: var(--chalk); font-size: 1.15rem }
   nav li a:hover, nav li a:active, nav li a:focus-visible { background: rgba(242, 201, 76, .1); border-left-color: var(--yellow); color: var(--yellow) }
+  .mcta { display: block; margin-top: auto; padding: 12px 16px; counter-increment: none; border-top: 0 }
+  .mcta a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-left: 0; background: var(--yellow); color: var(--ink); border-radius: 8px; font-weight: 800; font-size: 1.05rem }
+  .mcta a::before { content: none }
+  .mcta a:hover, .mcta a:active, .mcta a:focus-visible { background: var(--yellow); color: var(--ink) } /* beats nav li a:hover — would otherwise dim the fill to 10% yellow */
   .scrim { display: block }
   .icon-btn { transition: background .2s, border-color .2s, color .2s }
   .icon-btn[aria-expanded="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--ink) }
@@ -288,10 +310,11 @@ footer { margin-top: 76px; padding: 36px 16px calc(100px + env(safe-area-inset-b
 @media (max-width: 600px) {
   .grid > .s3, .grid > .s4, .grid > .s5, .grid > .s6, .grid > .s7, .grid > .s8, .cl, #smart .grid > .blk, #smart .grid > .blk.s12 { grid-column: span 12 }
   .blk { padding: 22px 18px 24px }
+  #why .blk h3 { margin-inline: -18px; padding-inline: 18px }
   .sec { flex-direction: column; align-items: flex-start; gap: 8px }
   .fab span { display: none }
   .fab { width: 54px; padding: 0; justify-content: center }
-  .fee-list li { gap: 12px; align-items: flex-start }
+  .fee-list li { gap: 12px; align-items: center }
   .fee-list .fd { flex: 1 1 0; min-width: 0 }
   .fee-list b { min-width: 0; font-size: 1.2rem }
   .cta .btn, form .btn, .contact .btn, .blk > .btn { width: 100%; padding: 0 16px }
@@ -302,6 +325,7 @@ footer { margin-top: 76px; padding: 36px 16px calc(100px + env(safe-area-inset-b
   .quote { padding: 28px 20px }
   .tk-track span { font-size: 1.05rem }
   footer { padding-inline: 20px; line-height: 1.7 }
+  .fee-stub .fs-label { margin-left: 38px } /* keeps hole at card x20 (18+38-36), 14px gap = desktop */
 }
 @media (max-width: 480px) { body { font-size: 17px } .hero-copy { gap: 18px } }
 @media (prefers-reduced-motion: reduce) {
