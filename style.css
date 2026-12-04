@@ -326,6 +326,8 @@ footer { margin-top: 76px; padding: 36px 16px calc(100px + env(safe-area-inset-b
   .quote { padding: 28px 20px }
   .tk-track span { font-size: 1.05rem }
   footer { padding-inline: 20px; line-height: 1.7 }
+  .fsep { display: none } /* separator is replaced by the line break */
+  .fline2 { display: block } /* address + phone on their own line */
   .fee-stub .fs-label { margin-left: 38px } /* keeps hole at card x20 (18+38-36), 14px gap = desktop */
 }
 @media (max-width: 480px) { body { font-size: 17px } .hero-copy { gap: 18px } }
