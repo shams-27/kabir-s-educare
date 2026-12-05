@@ -57,7 +57,14 @@ fillBatches();
 /* ===== admission form → WhatsApp ===== */
 document.getElementById('form').onsubmit = e => {
   e.preventDefault(); const f = new FormData(e.target);
-  const m = `আসসালামু আলাইকুম, আমি ভর্তি হতে চাই।%0Aনাম: ${encodeURIComponent(f.get('name'))}%0Aমোবাইল: ${encodeURIComponent(f.get('phone'))}%0Aকোর্স: ${encodeURIComponent(f.get('course'))}%0Aব্যাচ: ${encodeURIComponent(f.get('batch'))}`;
+  const m = encodeURIComponent(
+    'আসসালামু আলাইকুম,\nকবীর স্যার — ভর্তির আবেদন\n' +
+    '————————————\n' +
+    `নাম: ${f.get('name')}\n` +
+    `মোবাইল: ${f.get('phone')}\n` +
+    `কোর্স: ${f.get('course')}\n` +
+    `ব্যাচ: ${f.get('batch')}`
+  );
   const url = 'https://wa.me/8801718784105?text=' + m;
   window.open(url, '_blank', 'noopener'); // noopener: the opened page must not hold a reference to this tab
   // some in-app browsers block window.open, so always offer a manual link
